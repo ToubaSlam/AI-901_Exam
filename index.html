@@ -569,7 +569,7 @@ button,select,label.option{touch-action:manipulation;}
   <div class="exam-header">
     <div>
       <p class="exam-title">AI-901 Practice Simulator</p>
-      <p class="exam-sub" id="headerSub">52 exam-style questions &middot; shuffled fresh each attempt</p>
+      <p class="exam-sub" id="headerSub">52 exam-style questions &middot; original PDF order</p>
     </div>
     <div class="exam-meta" id="examMeta"></div>
   </div>
@@ -581,7 +581,7 @@ button,select,label.option{touch-action:manipulation;}
   <!-- INTRO -->
   <div class="card intro-card" id="introScreen">
     <h2>Ready when you are</h2>
-    <p>Practice all 52 questions from your AI-901 PDF covering Content Understanding, speech, agents, responsible AI, evaluation, vision, and generative AI. Hotspot and drag-and-drop questions show every statement together, like the real exam. Question and option order reshuffle every attempt. Use <b>Check answer</b> to reveal the recorded answer, source answer image, and relevant study walkthrough.</p>
+    <p>Practice all 52 questions from your AI-901 PDF covering Content Understanding, speech, agents, responsible AI, evaluation, vision, and generative AI. Hotspot and drag-and-drop questions show every statement together, like the real exam. Questions and options appear in the same order as the original PDF. Use <b>Check answer</b> to reveal the recorded answer, source answer image, and relevant study walkthrough.</p>
     <div class="intro-grid" id="introGrid"></div>
     <div id="savedAttempt" class="saved-attempt hidden">
       <button class="btn btn-accent" id="resumeSavedBtn">Resume saved attempt</button>
@@ -845,9 +845,9 @@ function startExam(){
   els.submitBtn.classList.remove('hidden');
   var count = parseInt(els.countSelect.value, 10);
   var duration = parseInt(els.durSelect.value, 10); // minutes, 0 = untimed
-  var pool = shuffle(ALL).slice(0, Math.min(count, ALL.length));
+  var pool = ALL.slice(0, Math.min(count, ALL.length));
   pool = pool.map(function(q){
-    var opts = shuffle(q.options);
+    var opts = q.options.slice();
     return Object.assign({}, q, {options:opts});
   });
 
